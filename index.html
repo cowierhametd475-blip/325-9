@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZDesk PRO | Premium Financial Information Consultancy</title>
+    <style>
+        /* Global Color Variables - Specified Brand Palette */
+        :root {
+            --primary: #84A59D;
+            --secondary: #C38D9E;
+            --accent: #90A4AE;
+            --bg-main: #E7C8B3;
+            --text-light: #F7F5F3;
+            --nav-dark: #3E3E3E;
+            --shadow: 0 4px 20px rgba(0,0,0,0.12);
+            --transition: all 0.3s ease;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: var(--bg-main);
+            color: var(--nav-dark);
+            overflow-x: hidden;
+        }
+        img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+        button, input, textarea {
+            font-family: inherit;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Floating Side Ads - Movable & Closable */
+        .side-ad {
+            position: fixed;
+            width: 160px;
+            height: 320px;
+            background: linear-gradient(145deg, var(--secondary), var(--primary));
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 12px;
+            z-index: 998;
+            cursor: grab;
+            transition: var(--transition);
+        }
+        .side-ad:active {
+            cursor: grabbing;
+        }
+        .ad-left {
+            left: 10px;
+            top: 25%;
+        }
+        .ad-right {
+            right: 10px;
+            top: 25%;
+        }
+        .ad-close {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 24px;
+            height: 24px;
+            background: var(--nav-dark);
+            color: var(--text-light);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 14px;
+        }
+        .ad-content {
+            height: calc(100% - 30px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            text-align: center;
+            gap: 10px;
+        }
+        .ad-img {
+            height: 120px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* Header Navigation */
+        header {
+            background-color: var(--nav-dark);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        .nav-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+        .logo {
+            color: var(--text-light);
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: var(--primary);
+        }
+        .desktop-nav ul {
+            display: flex;
+            gap: 35px;
+        }
+        .desktop-nav a {
+            color: var(--text-light);
+            font-size: 15px;
+            font-weight: 500;
+            padding: 8px 0;
+            position: relative;
+            transition: var(--transition);
+        }
+        .desktop-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: var(--transition);
+        }
+        .desktop-nav a:hover::after {
+            width: 100%;
+        }
+        .desktop-nav a:hover {
+            color: var(--secondary);
+        }
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            width: 32px;
+            height: 32px;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+        }
+        .menu-toggle span {
+            width: 100%;
+            height: 3px;
+            background: var(--text-light);
+            border-radius: 2px;
+        }
+        .mobile-nav {
+            position: absolute;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            background: var(--nav-dark);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        .mobile-nav.active {
+            max-height: 400px;
+        }
+        .mobile-nav ul {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .mobile-nav a {
+            color: var(--text-light);
+            font-size: 16px;
+            padding: 10px;
+            display: block;
+            border-radius: 6px;
+        }
+        .mobile-nav a:hover {
+            background: var(--primary);
+        }
+
+        /* Main Page Sections (Single Page Scroll Layout) */
+        section {
+            min-height: calc(100vh - 70px);
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            display: none;
+        }
+        section.active {
+            display: block;
+        }
+        .section-heading {
+            font-size: 38px;
+            color: var(--nav-dark);
+            margin-bottom: 12px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-heading::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+        .sub-heading {
+            font-size: 18px;
+            color: var(--accent);
+            margin-bottom: 40px;
+            max-width: 700px;
+        }
+
+        /* Hero Home Section */
+        #home {
+            display: block;
+            padding: 0;
+        }
+        .hero-banner {
+            width: 100%;
+            height: 85vh;
+            position: relative;
+        }
+        .hero-banner img {
+            height: 100%;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(62, 62, 62, 0.55);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 60px;
+            color: var(--text-light);
+        }
+        .hero-overlay h1 {
+            font-size: 52px;
+            margin-bottom: 16px;
+        }
+        .hero-overlay p {
+            font-size: 20px;
+            max-width: 650px;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+        .btn {
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: var(--text-light);
+        }
+        .btn-primary:hover {
+            background: #6b8c84;
+            transform: translateY(-3px);
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--text-light);
+            color: var(--text-light);
+        }
+        .btn-secondary:hover {
+            background: var(--text-light);
+            color: var(--nav-dark);
+        }
+        .home-gallery {
+            padding: 80px 20px;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+        .gallery-card {
+            background: var(--text-light);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .gallery-card-img {
+            height: 220px;
+            overflow: hidden;
+        }
+        .gallery-card-text {
+            padding: 20px;
+        }
+        .gallery-card-text h4 {
+            font-size: 18px;
+            color: var(--nav-dark);
+            margin-bottom: 8px;
+        }
+        .gallery-card-text p {
+            color: var(--accent);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* About Us Section */
+        .about-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .about-img-box {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .about-text h3 {
+            font-size: 26px;
+            color: var(--primary);
+            margin: 25px 0 15px;
+        }
+        .about-text p {
+            line-height: 1.8;
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+        .value-list {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .value-item {
+            background: rgba(247,245,243,0.7);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--secondary);
+        }
+        .value-item h5 {
+            font-size: 17px;
+            margin-bottom: 6px;
+            color: var(--nav-dark);
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .service-card {
+            background: var(--text-light);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+        }
+        .service-img {
+            height: 180px;
+        }
+        .service-content {
+            padding: 25px;
+        }
+        .service-content h4 {
+            font-size: 20px;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+        .service-content p {
+            line-height: 1.7;
+            font-size: 15px;
+            color: #555;
+        }
+
+        /* Contact Page */
+        .contact-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        .contact-info-block {
+            background: rgba(247,245,243,0.75);
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+        }
+        .contact-info-block h3 {
+            font-size: 24px;
+            margin-bottom: 25px;
+            color: var(--nav-dark);
+        }
+        .contact-item {
+            margin-bottom: 22px;
+        }
+        .contact-item h5 {
+            font-size: 16px;
+            color: var(--secondary);
+            margin-bottom: 6px;
+        }
+        .contact-item p {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        /* Contact Form */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 8px;
+            background: var(--text-light);
+            border: 1px solid var(--accent);
+            font-size: 15px;
+            color: var(--nav-dark);
+        }
+        .form-group textarea {
+            min-height: 140px;
+            resize: none;
+        }
+        .submit-btn {
+            background: var(--primary);
+            color: var(--text-light);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .submit-btn:hover {
+            background: #73948c;
+        }
+        .success-alert {
+            background: #84A59D;
+            color: white;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+        .success-alert.show {
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--nav-dark);
+            color: var(--text-light);
+            padding: 50px 20px 30px;
+            margin-top: 60px;
+        }
+        .footer-inner {
+            max-width: 1440px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+        .footer-col h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        .footer-col li {
+            margin-bottom: 10px;
+            font-size: 14px;
+            opacity: 0.85;
+        }
+        .footer-col li a:hover {
+            color: var(--secondary);
+        }
+        .copyright {
+            max-width: 1440px;
+            margin: 50px auto 0;
+            padding-top: 30px;
+            border-top: 1px solid rgba(247,245,243,0.15);
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        /* Mobile Responsive Adjustments */
+        @media (max-width: 992px) {
+            .desktop-nav {
+                display: none;
+            }
+            .menu-toggle {
+                display: flex;
+            }
+            .about-wrap, .contact-wrap {
+                grid-template-columns: 1fr;
+            }
+            .gallery-grid, .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero-overlay h1 {
+                font-size: 38px;
+            }
+            .side-ad {
+                width: 120px;
+                height: 260px;
+            }
+        }
+        @media (max-width: 576px) {
+            .gallery-grid, .services-grid, .value-list {
+                grid-template-columns: 1fr;
+            }
+            .footer-inner {
+                grid-template-columns: 1fr;
+            }
+            .hero-overlay {
+                padding: 0 25px;
+            }
+            .hero-overlay h1 {
+                font-size: 30px;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+            .side-ad {
+                display: none;
+            }
+            .section-heading {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Left Floating Movable Closeable Ad -->
+    <div class="side-ad ad-left" id="adLeft">
+        <button class="ad-close" onclick="closeAd('adLeft')">×</button>
+        <div class="ad-content">
+            <div class="ad-img">
+                <img src="https://cowierhametd475-blip.github.io/325-9/9.jpg" alt="Financial Promo">
+            </div>
+            <h4>Premium Financial Analysis</h4>
+            <p>Expert market insights for investors</p>
+        </div>
+    </div>
+    <!-- Right Floating Movable Closeable Ad -->
+    <div class="side-ad ad-right" id="adRight">
+        <button class="ad-close" onclick="closeAd('adRight')">×</button>
+        <div class="ad-content">
+            <div class="ad-img">
+                <img src="https://cowierhametd475-blip.github.io/325-9/10.jpg" alt="Consultancy Offer">
+            </div>
+            <h4>One-on-One Consultation</h4>
+            <p>Book your free strategy session</p>
+        </div>
+    </div>
+
+    <!-- Header Navigation Bar -->
+    <header>
+        <div class="nav-container">
+            <a href="#home" class="logo" onclick="switchSection('home')">ZDesk <span>PRO</span></a>
+            <!-- Desktop Navigation -->
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="#home" onclick="switchSection('home')">Home</a></li>
+                    <li><a href="#about" onclick="switchSection('about')">About Us</a></li>
+                    <li><a href="#services" onclick="switchSection('services')">Our Services</a></li>
+                    <li><a href="#contact" onclick="switchSection('contact')">Contact Us</a></li>
+                </ul>
+            </nav>
+            <!-- Mobile Menu Toggle -->
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        <!-- Mobile Dropdown Nav -->
+        <nav class="mobile-nav" id="mobileNav">
+            <ul>
+                <li><a href="#home" onclick="switchSection('home'); toggleMobileMenu();">Home</a></li>
+                <li><a href="#about" onclick="switchSection('about'); toggleMobileMenu();">About Us</a></li>
+                <li><a href="#services" onclick="switchSection('services'); toggleMobileMenu();">Our Services</a></li>
+                <li><a href="#contact" onclick="switchSection('contact'); toggleMobileMenu();">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="active">
+        <div class="hero-banner">
+            <img src="https://cowierhametd475-blip.github.io/325-9/11.jpg" alt="ZDesk PRO Financial Hero Banner">
+            <div class="hero-overlay">
+                <h1>ZDesk PRO Global Financial Consultancy</h1>
+                <p>Delivering professional, data-driven financial information consulting for institutional and individual investors across London and international markets.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="switchSection('services')">Explore Services</button>
+                    <button class="btn btn-secondary" onclick="switchSection('contact')">Get In Touch</button>
+                </div>
+            </div>
+        </div>
+        <div class="home-gallery">
+            <h2 class="section-heading">Our Core Expertise</h2>
+            <p class="sub-heading">Industry-leading financial intelligence tools and advisory solutions built for modern market participants</p>
+            <div class="gallery-grid">
+                <div class="gallery-card">
+                    <div class="gallery-card-img">
+                        <img src="https://cowierhametd475-blip.github.io/325-9/12.jpg" alt="Market Research">
+                    </div>
+                    <div class="gallery-card-text">
+                        <h4>Global Market Research</h4>
+                        <p>Real-time financial data tracking and cross-border market trend analysis for all asset classes.</p>
+                    </div>
+                </div>
+                <div class="gallery-card">
+                    <div class="gallery-card-img">
+                        <img src="https://cowierhametd475-blip.github.io/325-9/13.jpg" alt="Investment Consulting">
+                    </div>
+                    <div class="gallery-card-text">
+                        <h4>Custom Investment Advisory</h4>
+                        <p>Tailored financial strategies aligned with your risk tolerance, capital scale and long-term objectives.</p>
+                    </div>
+                </div>
+                <div class="gallery-card">
+                    <div class="gallery-card-img">
+                        <img src="https://cowierhametd475-blip.github.io/325-9/14.jpg" alt="Risk Analysis">
+                    </div>
+                    <div class="gallery-card-text">
+                        <h4>Financial Risk Evaluation</h4>
+                        <p>Comprehensive risk modeling and portfolio stress testing to protect your investment capital.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about">
+        <h2 class="section-heading">About ZDesk PRO</h2>
+        <p class="sub-heading">Established in London, we are a trusted provider of premium financial information consulting services worldwide</p>
+        <div class="about-wrap">
+            <div class="about-img-box">
+                <img src="https://cowierhametd475-blip.github.io/325-9/15.jpg" alt="ZDesk PRO London Office">
+            </div>
+            <div class="about-text">
+                <h3>Our Company Mission</h3>
+                <p>ZDesk PRO was founded to bridge the gap between complex global financial data and actionable investment decisions. Headquartered in central London, our team consists of senior economists, market analysts and financial strategy specialists with decades of combined industry experience.</p>
+                <p>We serve private investors, asset management firms, fintech startups and corporate finance departments, delivering transparent, accurate and timely financial intelligence consulting without hidden fees or biased analysis.</p>
+                <h3>Our Core Values</h3>
+                <div class="value-list">
+                    <div class="value-item">
+                        <h5>Data Integrity</h5>
+                        <p>All market reports are sourced from verified global financial databases.</p>
+                    </div>
+                    <div class="value-item">
+                        <h5>Client Focus</h5>
+                        <p>Customized consulting plans to match unique client financial goals.</p>
+                    </div>
+                    <div class="value-item">
+                        <h5>Professionalism</h5>
+                        <p>Regulatory-compliant analysis following UK financial industry standards.</p>
+                    </div>
+                    <div class="value-item">
+                        <h5>Continuous Innovation</h5>
+                        <p>Constant upgrade of analytical tools and market monitoring systems.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Services Section -->
+    <section id="services">
+        <h2 class="section-heading">Our Financial Consultancy Services</h2>
+        <p class="sub-heading">Comprehensive financial information consulting solutions covering all major investment sectors</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://cowierhametd475-blip.github.io/325-9/16.jpg" alt="Market Data Consulting">
+                </div>
+                <div class="service-content">
+                    <h4>Global Market Data Analysis</h4>
+                    <p>Real-time stock, forex, commodity and crypto market data aggregation, trend forecasting and monthly industry research reports for short and long term investors.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://cowierhametd475-blip.github.io/325-9/17.jpg" alt="Portfolio Advisory">
+                </div>
+                <div class="service-content">
+                    <h4>Portfolio Construction Advisory</h4>
+                    <p>Personalized asset allocation planning, portfolio diversification guidance and regular performance review sessions managed by certified financial analysts.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://cowierhametd475-blip.github.io/325-9/18.jpg" alt="Corporate Finance Consulting">
+                </div>
+                <div class="service-content">
+                    <h4>Corporate Financial Intelligence</h4>
+                    <p>Business valuation, cross-border investment feasibility studies, market entry analysis and financial risk consulting for SMEs and large corporations.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://cowierhametd475-blip.github.io/325-9/19.jpg" alt="Risk Management">
+                </div>
+                <div class="service-content">
+                    <h4>Investment Risk Management</h4>
+                    <p>Quantitative risk modeling, market volatility stress testing, hedging strategy design and downside capital protection consulting services.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://cowierhametd475-blip.github.io/325-9/20.jpg" alt="Financial Training">
+                </div>
+                <div class="service-content">
+                    <h4>Financial Literacy Training</h4>
+                    <p>One-on-one and group market education sessions covering fundamental and technical analysis for new and intermediate investors.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://cowierhametd475-blip.github.io/325-9/21.jpg" alt="Custom Research">
+                </div>
+                <div class="service-content">
+                    <h4>Custom Specialized Research</h4>
+                    <p>Bespoke deep-dive financial research reports tailored to niche industries, private funds and institutional client exclusive requirements.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact">
+        <h2 class="section-heading">Contact ZDesk PRO</h2>
+        <p class="sub-heading">Reach out for consultation, service inquiries or partnership cooperation requests</p>
+        <div class="contact-wrap">
+            <div class="contact-info-block">
+                <h3>Company Contact Information</h3>
+                <div class="contact-item">
+                    <h5>Office Address</h5>
+                    <p>78 Wardour St, London, England</p>
+                </div>
+                <div class="contact-item">
+                    <h5>Phone Number</h5>
+                    <p>+44 7759225768</p>
+                </div>
+                <div class="contact-item">
+                    <h5>Business Hours</h5>
+                    <p>Monday - Friday: 09:00 - 18:00 GMT<br>Saturday: 10:00 - 14:00 GMT<br>Sunday: Closed</p>
+                </div>
+                <div class="contact-item">
+                    <h5>Service Regions</h5>
+                    <p>United Kingdom, Europe, North America, Asia Pacific Global Clients</p>
+                </div>
+            </div>
+            <div class="contact-form-wrapper">
+                <div class="success-alert" id="submitAlert">Your message has been submitted successfully! Our consultant will contact you shortly.</div>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" placeholder="Your Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Your Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Your Contact Phone Number">
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Write your inquiry message here..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Submit Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Area -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4>ZDesk PRO</h4>
+                <li>Premium Financial Information Consultancy Firm based in Central London, UK.</li>
+                <li>Official Address: 78 Wardour St, London England</li>
+                <li>Hotline: +44 7759225768</li>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <li><a href="#" onclick="switchSection('home')">Homepage</a></li>
+                <li><a href="#" onclick="switchSection('about')">About Our Firm</a></li>
+                <li><a href="#" onclick="switchSection('services')">All Consultancy Services</a></li>
+                <li><a href="#" onclick="switchSection('contact')">Contact Support</a></li>
+            </div>
+            <div class="footer-col">
+                <h4>Core Services</h4>
+                <li>Global Market Data Analysis</li>
+                <li>Portfolio Investment Advisory</li>
+                <li>Corporate Financial Consulting</li>
+                <li>Risk Management Solutions</li>
+            </div>
+            <div class="footer-col">
+                <h4>Client Support</h4>
+                <li>Free Initial Consultation</li>
+                <li>24/7 Online Data Support</li>
+                <li>Custom Research Request</li>
+                <li>Partnership Cooperation</li>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 ZDesk PRO. All Rights Reserved | Financial Information Consultancy Services Provider
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // 1. Section Switch Navigation Logic
+        function switchSection(sectionId) {
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 2. Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileNav = document.getElementById('mobileNav');
+        function toggleMobileMenu() {
+            mobileNav.classList.toggle('active');
+        }
+        menuToggle.addEventListener('click', toggleMobileMenu);
+
+        // 3. Close Floating Ads
+        function closeAd(adId) {
+            document.getElementById(adId).style.display = 'none';
+        }
+
+        // 4. Draggable Floating Side Ads
+        function makeDraggable(elementId) {
+            const el = document.getElementById(elementId);
+            let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+            el.onmousedown = dragMouseDown;
+            function dragMouseDown(e) {
+                e = e || window.event;
+                e.preventDefault();
+                pos3 = e.clientX;
+                pos4 = e.clientY;
+                document.onmouseup = closeDragElement;
+                document.onmousemove = elementDrag;
+            }
+            function elementDrag(e) {
+                e = e || window.event;
+                e.preventDefault();
+                pos1 = pos3 - e.clientX;
+                pos2 = pos4 - e.clientY;
+                pos3 = e.clientX;
+                pos4 = e.clientY;
+                el.style.top = (el.offsetTop - pos2) + "px";
+                el.style.left = (el.offsetLeft - pos1) + "px";
+                el.style.right = "auto";
+            }
+            function closeDragElement() {
+                document.onmouseup = null;
+                document.onmousemove = null;
+            }
+        }
+        makeDraggable('adLeft');
+        makeDraggable('adRight');
+
+        // 5. Contact Form - Always show success on submit
+        const contactForm = document.getElementById('contactForm');
+        const submitAlert = document.getElementById('submitAlert');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            submitAlert.classList.add('show');
+            contactForm.reset();
+            setTimeout(() => {
+                submitAlert.classList.remove('show');
+            }, 4000);
+        });
+    </script>
+</body>
+</html>
